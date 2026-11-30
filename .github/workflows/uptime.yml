@@ -28,9 +28,22 @@ jobs:
   release:
     name: Check status
     runs-on: ubuntu-latest
+    if: ${{ github.repository == 'Kitkitkittt/service-status' && github.ref == 'refs/heads/master' }}
     env:
       GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
+      UPPTIME_V1_MANIFEST_SHA256: "b5331967416089cf977c47d94dd76bf66b96006f9b8a52d683bb4cd685d355df"
     steps:
+      # Repository-owned gate: fail closed before any credential is created.
+      # This only checks the protected flag; it is not a full branch-policy proof.
+      - name: Require protected master ref before credential creation
+        if: ${{ github.repository == 'Kitkitkittt/service-status' && github.ref == 'refs/heads/master' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF_PROTECTED:-false}" != 'true' ]]; then
+            echo 'GITHUB_REF_PROTECTED is not true; refusing to create credentials' >&2
+            exit 1
+          fi
       - name: Create GitHub App token
         id: app_token
         if: ${{ vars.GH_APP_ID != '' && env.GH_APP_PRIVATE_KEY != '' }}
@@ -42,13 +55,90 @@ jobs:
         if: ${{ always() }}
         shell: bash
         run: echo "GH_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
-      - name: Checkout
+      - name: Checkout latest master
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: refs/heads/master
           token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
+          fetch-depth: 1
+      - name: Verify workflow identity, revision, and action package
+        shell: bash
+        env:
+          BOOTSTRAP_WORKFLOW_FILENAME: uptime.yml
+        run: |
+          set -euo pipefail
+          die() { echo "bootstrap: $*" >&2; exit 2; }
+
+          # (1) Validate the literal workflow filename FIRST. Everything identity-related
+          # is derived from this one already-admitted argument; no event path is parsed.
+          case "${BOOTSTRAP_WORKFLOW_FILENAME:-}" in
+            uptime.yml|response-time.yml|summary.yml|graphs.yml) ;;
+            *) die "workflow filename not allowed: '${BOOTSTRAP_WORKFLOW_FILENAME:-}'" ;;
+          esac
+          workflow_yaml=".github/workflows/${BOOTSTRAP_WORKFLOW_FILENAME}"
+          expected_workflow_ref="${GITHUB_REPOSITORY}/${workflow_yaml}@refs/heads/master"
+
+          # (2) Canonical repo / ref / event, then the DERIVED workflow ref identity.
+          [[ "${GITHUB_REPOSITORY:-}" == 'Kitkitkittt/service-status' ]] || die "repo: ${GITHUB_REPOSITORY:-}"
+          mkdir -p "$RUNNER_TEMP"
+          [[ "${GITHUB_REF:-}" == 'refs/heads/master' ]] || die "ref: ${GITHUB_REF:-}"
+          case "${GITHUB_EVENT_NAME:-}" in
+            schedule|repository_dispatch|workflow_dispatch) ;;
+            *) die "event: ${GITHUB_EVENT_NAME:-}" ;;
+          esac
+          [[ "${GITHUB_WORKFLOW_REF:-}" == "$expected_workflow_ref" ]] || \
+            die "workflow ref: got '${GITHUB_WORKFLOW_REF:-}', expected '$expected_workflow_ref' for '$BOOTSTRAP_WORKFLOW_FILENAME'"
+
+          # (3) Event SHA: fixed 40 lowercase hex; workflow SHA equals it.
+          sha="${GITHUB_SHA:-}"
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]] || die "bad event SHA: $sha"
+          [[ "${GITHUB_WORKFLOW_SHA:-}" == "$sha" ]] || die "workflow SHA != event SHA"
+
+          # (4) Latest attached checkout must be master tracking origin/master, HEAD at
+          #     the remote-tracking tip. Independent of the event SHA.
+          [[ "$(git symbolic-ref --quiet HEAD 2>/dev/null || true)" == 'refs/heads/master' ]] || die 'attached HEAD is not master'
+          [[ "$(git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null || true)" == 'origin/master' ]] || die 'upstream != origin/master'
+          head_sha=$(git rev-parse --verify HEAD)
+          [[ "$(git rev-parse --verify refs/remotes/origin/master)" == "$head_sha" ]] || die 'HEAD != refs/remotes/origin/master (latest tip)'
+
+          # (5) Event object retrieved by exact SHA only; may be an older ancestor of HEAD.
+          if ! git cat-file -e "${sha}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --filter=blob:none --depth=1 origin "$sha"
+          fi
+          git cat-file -e "${sha}^{commit}" || die "event commit unavailable by exact SHA: $sha"
+          [[ "$(git rev-parse --verify "${sha}^{commit}")" == "$sha" ]] || die 'event SHA did not resolve to itself'
+
+          # Use the event commit object for every downstream read. A ref could have moved;
+          # pin by commit SHA, not by name.
+          pinned="$sha"
+
+          # (6) Revision gate runs from the EVENT blob, never from unverified HEAD.
+          git cat-file -e "${pinned}:scripts/verify_upptime_revision.sh" || die 'revision verifier missing at event'
+          git show "${pinned}:scripts/verify_upptime_revision.sh" > "$RUNNER_TEMP/verify_upptime_revision.sh"
+          chmod +x "$RUNNER_TEMP/verify_upptime_revision.sh"
+          bash "$RUNNER_TEMP/verify_upptime_revision.sh" "$pinned" "$BOOTSTRAP_WORKFLOW_FILENAME"
+
+          # (7) Package-integrity gate, REAL CLI, exactly three flags:
+          #       python3 verify_action_package.py --action DIR --manifest FILE --sha256 HEX
+          # The expected manifest digest is workflow-owned (pinned env), never derived
+          # from the manifest being checked. Format-check it, then pass it verbatim.
+          digest="${UPPTIME_V1_MANIFEST_SHA256:-}"
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]] || die "UPPTIME_V1_MANIFEST_SHA256 must be 64 lowercase hex: '${digest:-}'"
+
+          pkg_root="$RUNNER_TEMP/upptime-v1-pkg"
+          rm -rf "$pkg_root"
+          mkdir -p "$pkg_root/action"
+          # Reconstruct the action directory from the EVENT subtree only.
+          git archive "$pinned" .github/actions/upptime-v1 | tar -x -C "$pkg_root/action" --strip-components=3
+          # Manifest lives OUTSIDE the action directory (verifier requirement).
+          git show "${pinned}:.github/actions/upptime-v1.manifest.json" > "$pkg_root/upptime-v1.manifest.json"
+          git show "${pinned}:scripts/verify_action_package.py" > "$RUNNER_TEMP/verify_action_package.py"
+          python3 "$RUNNER_TEMP/verify_action_package.py" \
+            --action "$pkg_root/action" \
+            --manifest "$pkg_root/upptime-v1.manifest.json" \
+            --sha256 "$digest"
       - name: Check endpoint status
-        uses: upptime/uptime-monitor@v1.46.5
+        uses: ./.github/actions/upptime-v1
         with:
           command: "update"
         env:
