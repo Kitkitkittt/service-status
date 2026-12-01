@@ -7,3 +7,6 @@
 
 # YAML
 *.yml linguist-detectable=true
+
+# Vendored checked-in action package: bytes are manifest-bound; do not rewrite.
+.github/actions/upptime-v1/** -diff -whitespace

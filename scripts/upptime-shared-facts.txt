@@ -1,0 +1,3 @@
+WORKFLOW_FILENAMES=uptime.yml,response-time.yml,summary.yml,graphs.yml
+CANON_REPO=Kitkitkittt/service-status
+CANON_BRANCH_REF=refs/heads/master
