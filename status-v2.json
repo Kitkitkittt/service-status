@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "sourceSha": "daacab5f5a4cafb114143e9a74f8bd4950637825",
+  "sourceSha": "5de463b2ad46f9cd330b45d1db0f3934b963952b",
   "monitor": {
-    "runId": 49735231292,
-    "sourceSha": "a689b7e23122aaea16436693b92a7310edc67117",
-    "startedAt": "2026-12-16T06:29:07Z"
+    "runId": 49859820335,
+    "sourceSha": "5de463b2ad46f9cd330b45d1db0f3934b963952b",
+    "startedAt": "2026-12-16T17:29:53Z"
   },
   "groups": [
     {
@@ -48,7 +48,7 @@
       "description": "The public analytics dashboard responds.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:03:38.082000Z",
-      "lastEvidenceAt": "2026-12-16T10:03:38.082000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -567,7 +567,7 @@
       "description": "The public education simulator responds.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:03:38.557000Z",
-      "lastEvidenceAt": "2026-12-16T10:03:38.557000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -1086,7 +1086,7 @@
       "description": "The Wiki listener answers.",
       "status": "down",
       "lastUpdated": "2026-12-16T10:03:53.115000Z",
-      "lastEvidenceAt": "2026-12-16T10:03:53.115000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-23",
       "dailyMinutesDown": {
         "2026-09-03": 1140,
@@ -1440,7 +1440,7 @@
       "description": "The Wiki reports its dependencies ready.",
       "status": "down",
       "lastUpdated": "2026-12-16T10:04:07.065000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:07.065000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-23",
       "dailyMinutesDown": {
         "2026-09-03": 1140,
@@ -1764,7 +1764,7 @@
       "description": "The Wiki rejects anonymous application access.",
       "status": "down",
       "lastUpdated": "2026-12-16T10:04:21.699000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:21.699000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-23",
       "dailyMinutesDown": {
         "2026-09-03": 507,
@@ -2118,7 +2118,7 @@
       "description": "The Wiki rejects anonymous MCP access.",
       "status": "down",
       "lastUpdated": "2026-12-16T10:04:35.837000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:35.837000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-23",
       "dailyMinutesDown": {
         "2026-09-03": 935,
@@ -2472,7 +2472,7 @@
       "description": "The router web entry point or its redirect answers.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:37.811000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:37.811000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-23",
       "dailyMinutesDown": {
         "2026-10-29": 125,
@@ -3002,7 +3002,7 @@
       "description": "The router API listener answers.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:38.151000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:38.151000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-23",
       "dailyMinutesDown": {
         "2026-10-29": 125,
@@ -3532,7 +3532,7 @@
       "description": "The router rejects anonymous access to models.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:38.978000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:38.978000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-23",
       "dailyMinutesDown": {
         "2026-10-29": 125,
@@ -4062,7 +4062,7 @@
       "description": "The public gateway listener answers.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:39.813000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:39.813000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-11-10",
       "dailyMinutesDown": {
         "2026-11-18": 350
@@ -4198,7 +4198,7 @@
       "description": "The web entry point or its redirect answers.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:43.315000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:43.315000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 350
@@ -4299,7 +4299,7 @@
       "description": "The models API rejects requests without credentials.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:44.125000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:44.125000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 350
@@ -4400,7 +4400,7 @@
       "description": "The Grafana health handler answers.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:44.958000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:44.958000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 350
@@ -4501,7 +4501,7 @@
       "description": "Grafana rejects anonymous access to datasource configuration.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:45.931000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:45.931000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 350
@@ -4602,7 +4602,7 @@
       "description": "The native Grafana login route answers.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:46.798000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:46.798000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-11-30",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -4636,7 +4636,7 @@
       "description": "The Langfuse listener answers.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:47.625000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:47.625000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 349
@@ -4737,7 +4737,7 @@
       "description": "Langfuse reports its dependencies ready.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:48.612000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:48.612000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 349
@@ -4838,7 +4838,7 @@
       "description": "The native Langfuse sign-in route answers.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:49.482000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:49.482000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-11-30",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -4872,7 +4872,7 @@
       "description": "Langfuse rejects anonymous access to projects.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:49.840000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:49.840000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-11-30",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -4906,7 +4906,7 @@
       "description": "The public knowledge garden responds.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:50.014000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:50.014000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -5425,7 +5425,7 @@
       "description": "The interactive watch explainer responds.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:50.198000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:50.198000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -5944,7 +5944,7 @@
       "description": "The public project write-up responds.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:50.347000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:50.347000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -6463,7 +6463,7 @@
       "description": "The public telemetry demo responds.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:50.886000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:50.886000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -6982,7 +6982,7 @@
       "description": "The public music theory app responds.",
       "status": "up",
       "lastUpdated": "2026-12-16T10:04:51.197000Z",
-      "lastEvidenceAt": "2026-12-16T10:04:51.197000Z",
+      "lastEvidenceAt": "2026-12-16T17:29:53Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
