@@ -1,7 +1,7 @@
 url: https://grafana.vnibb.xyz/api/health
 status: up
 code: 200
-responseTime: 794
-lastUpdated: 2026-12-16T10:04:44.958Z
+responseTime: 614
+lastUpdated: 2026-12-17T03:00:39.044Z
 startTime: 2026-11-17T11:19:57.776Z
 generator: Upptime <https://github.com/upptime/upptime>
