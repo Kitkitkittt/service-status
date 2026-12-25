@@ -9,10 +9,9 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-# Public cohort at e7cfcf2bb4330d8ace72df4df480ad862c62a669; works in shallow CI.
+# Active legacy cohort (retired Research Wiki checks removed on 2026-12-25); works in shallow CI.
 LEGACY_COHORT = """
-vnibb-dashboard gampo-simulator research-wiki-liveness research-wiki-readiness
-research-wiki-application-auth-boundary research-wiki-mcp-auth-boundary
+vnibb-dashboard gampo-simulator
 9-router-web-ui 9-router-api-health 9-router-api-auth-boundary tele-proxy-api-health
 tele-proxy-web-ui tele-proxy-api-auth-boundary grafana-api-health grafana-api-auth-boundary
 langfuse-liveness langfuse-readiness keith-digital-garden mechanical-watch-explainer

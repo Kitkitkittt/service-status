@@ -4,16 +4,12 @@ Reconciled 17 November 2026. This is a coverage inventory, not a live node-healt
 
 <!-- generated public checks -->
 
-The public status page tracks **24 HTTPS checks across 8 groups**.
+The public status page tracks **20 HTTPS checks across 7 groups**.
 
 | Group | Check | Expected HTTP | What it checks |
 | --- | --- | --- | --- |
 | VNIBB | VNIBB Dashboard | 200 | The public analytics dashboard responds. |
 | Gampo | Gampo Simulator | 200 | The public education simulator responds. |
-| Research Wiki | Research Wiki Liveness | 200 | The Wiki listener answers. |
-| Research Wiki | Research Wiki Readiness | 200 | The Wiki reports its dependencies ready. |
-| Research Wiki | Research Wiki Application Auth Boundary | 401 | The Wiki rejects anonymous application access. |
-| Research Wiki | Research Wiki MCP Auth Boundary | 401 | The Wiki rejects anonymous MCP access. |
 | 9Router | 9Router Web UI | 200, 307 | The router web entry point or its redirect answers. |
 | 9Router | 9Router API Health | 200 | The router API listener answers. |
 | 9Router | 9Router API Auth Boundary | 401 | The router rejects anonymous access to models. |

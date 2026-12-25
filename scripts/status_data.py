@@ -16,12 +16,12 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 FENCE = "<!-- generated public checks -->"
 PROBE_KEYS = ("name", "slug", "url", "expectedStatusCodes", "timeout")
 TIMING_RECEIPT = re.compile(r" is (?:up|degraded) \((\d{3}) in (\d+) ms\) \[skip ci\] \[upptime\]$")
-# Legacy feed membership is fixed at exact master e7cfcf2b. New checks must
-# not alter the v1 contract consumed by older published clients.
+# Legacy feed membership tracks active checks from the historical v1 cohort
+# (retired Research Wiki checks removed on 2026-12-25). New checks must not
+# alter the v1 contract consumed by older published clients.
 LEGACY_SLUGS = (
-    "vnibb-dashboard", "gampo-simulator", "research-wiki-liveness",
-    "research-wiki-readiness", "research-wiki-application-auth-boundary",
-    "research-wiki-mcp-auth-boundary", "9-router-web-ui", "9-router-api-health",
+    "vnibb-dashboard", "gampo-simulator",
+    "9-router-web-ui", "9-router-api-health",
     "9-router-api-auth-boundary", "tele-proxy-api-health", "tele-proxy-web-ui",
     "tele-proxy-api-auth-boundary", "grafana-api-health", "grafana-api-auth-boundary",
     "langfuse-liveness", "langfuse-readiness", "keith-digital-garden",

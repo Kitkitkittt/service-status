@@ -17,30 +17,6 @@ sites:
     expectedStatusCodes:
       - 200
     timeout: 15000
-  - name: Research Wiki Liveness
-    slug: research-wiki-liveness
-    url: https://research.vnibb.xyz/health/live
-    expectedStatusCodes:
-      - 200
-    timeout: 15000
-  - name: Research Wiki Readiness
-    slug: research-wiki-readiness
-    url: https://research.vnibb.xyz/health/ready
-    expectedStatusCodes:
-      - 200
-    timeout: 15000
-  - name: Research Wiki Application Auth Boundary
-    slug: research-wiki-application-auth-boundary
-    url: https://research.vnibb.xyz/
-    expectedStatusCodes:
-      - 401
-    timeout: 15000
-  - name: Research Wiki MCP Auth Boundary
-    slug: research-wiki-mcp-auth-boundary
-    url: https://research.vnibb.xyz/mcp/research-brain/
-    expectedStatusCodes:
-      - 401
-    timeout: 15000
   - name: 9Router Web UI
     slug: 9-router-web-ui
     url: https://9router.vnibb.xyz/
@@ -64,20 +40,20 @@ sites:
     slug: tele-proxy-api-health
     url: https://tele-proxy.vnibb.xyz/api/health
     expectedStatusCodes:
-      - 200
+    - 200
     timeout: 15000
   - name: Tele-proxy Web UI
     slug: tele-proxy-web-ui
     url: https://tele-proxy.vnibb.xyz/
     expectedStatusCodes:
-      - 200
-      - 307
+    - 200
+    - 307
     timeout: 15000
   - name: Tele-proxy API Auth Boundary
     slug: tele-proxy-api-auth-boundary
     url: https://tele-proxy.vnibb.xyz/v1/models
     expectedStatusCodes:
-      - 401
+    - 401
     timeout: 15000
   - name: Grafana API Health
     slug: grafana-api-health
