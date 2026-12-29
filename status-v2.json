@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceSha": "c557a40fe06ee7b22f3154a5c55efe5ed6ca45a9",
+  "sourceSha": "3aa0276da86ec6444823b354556a52decbe8827b",
   "monitor": {
     "runId": 52427509588,
     "sourceSha": "c557a40fe06ee7b22f3154a5c55efe5ed6ca45a9",
@@ -43,8 +43,8 @@
       "group": "vnibb",
       "description": "The public analytics dashboard responds.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:36.033000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:32:47.740000Z",
+      "lastEvidenceAt": "2026-12-29T04:32:47.740000Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -610,10 +610,15 @@
             "2026-12-28",
             1,
             343
+          ],
+          [
+            "2026-12-29",
+            1,
+            365
           ]
         ],
-        "latestAt": "2026-12-28T02:38:36Z",
-        "latestMs": 343
+        "latestAt": "2026-12-29T04:32:47Z",
+        "latestMs": 365
       }
     },
     {
@@ -622,8 +627,8 @@
       "group": "gampo",
       "description": "The public education simulator responds.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:36.503000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:32:48.371000Z",
+      "lastEvidenceAt": "2026-12-29T04:32:48.371000Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -1189,10 +1194,15 @@
             "2026-12-28",
             1,
             417
+          ],
+          [
+            "2026-12-29",
+            1,
+            557
           ]
         ],
-        "latestAt": "2026-12-28T02:38:36Z",
-        "latestMs": 417
+        "latestAt": "2026-12-29T04:32:48Z",
+        "latestMs": 557
       }
     },
     {
@@ -1201,8 +1211,8 @@
       "group": "9router",
       "description": "The router web entry point or its redirect answers.",
       "status": "down",
-      "lastUpdated": "2026-12-28T18:01:41.624000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:03.667000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:03.667000Z",
       "startDay": "2026-08-23",
       "dailyMinutesDown": {
         "2026-10-29": 125,
@@ -1792,8 +1802,8 @@
       "group": "9router",
       "description": "The router API listener answers.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:39.085000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:04.360000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:04.360000Z",
       "startDay": "2026-08-23",
       "dailyMinutesDown": {
         "2026-10-29": 125,
@@ -2370,10 +2380,15 @@
             "2026-12-28",
             1,
             333
+          ],
+          [
+            "2026-12-29",
+            1,
+            657
           ]
         ],
-        "latestAt": "2026-12-28T02:38:39Z",
-        "latestMs": 333
+        "latestAt": "2026-12-29T04:33:04Z",
+        "latestMs": 657
       }
     },
     {
@@ -2382,8 +2397,8 @@
       "group": "9router",
       "description": "The router rejects anonymous access to models.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:39.441000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:05.026000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:05.026000Z",
       "startDay": "2026-08-23",
       "dailyMinutesDown": {
         "2026-10-29": 125,
@@ -2960,10 +2975,15 @@
             "2026-12-28",
             1,
             314
+          ],
+          [
+            "2026-12-29",
+            1,
+            633
           ]
         ],
-        "latestAt": "2026-12-28T02:38:39Z",
-        "latestMs": 314
+        "latestAt": "2026-12-29T04:33:05Z",
+        "latestMs": 633
       }
     },
     {
@@ -2972,8 +2992,8 @@
       "group": "tele-proxy",
       "description": "The public gateway listener answers.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:40.409000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:05.886000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:05.886000Z",
       "startDay": "2026-11-10",
       "dailyMinutesDown": {
         "2026-11-18": 350
@@ -3156,10 +3176,15 @@
             "2026-12-28",
             1,
             929
+          ],
+          [
+            "2026-12-29",
+            1,
+            733
           ]
         ],
-        "latestAt": "2026-12-28T02:38:40Z",
-        "latestMs": 929
+        "latestAt": "2026-12-29T04:33:05Z",
+        "latestMs": 733
       }
     },
     {
@@ -3168,8 +3193,8 @@
       "group": "tele-proxy",
       "description": "The web entry point or its redirect answers.",
       "status": "down",
-      "lastUpdated": "2026-12-28T18:02:00.745000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:21.699000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:21.699000Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 350,
@@ -3330,8 +3355,8 @@
       "group": "tele-proxy",
       "description": "The models API rejects requests without credentials.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:42.934000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:22.424000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:22.424000Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 350
@@ -3479,10 +3504,15 @@
             "2026-12-28",
             1,
             691
+          ],
+          [
+            "2026-12-29",
+            1,
+            693
           ]
         ],
-        "latestAt": "2026-12-28T02:38:42Z",
-        "latestMs": 691
+        "latestAt": "2026-12-29T04:33:22Z",
+        "latestMs": 693
       }
     },
     {
@@ -3491,8 +3521,8 @@
       "group": "grafana",
       "description": "The Grafana health handler answers.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:43.750000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:23.191000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:23.191000Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 350
@@ -3640,10 +3670,15 @@
             "2026-12-28",
             1,
             775
+          ],
+          [
+            "2026-12-29",
+            1,
+            709
           ]
         ],
-        "latestAt": "2026-12-28T02:38:43Z",
-        "latestMs": 775
+        "latestAt": "2026-12-29T04:33:23Z",
+        "latestMs": 709
       }
     },
     {
@@ -3652,8 +3687,8 @@
       "group": "grafana",
       "description": "Grafana rejects anonymous access to datasource configuration.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:44.087000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:23.886000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:23.886000Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 350
@@ -3801,10 +3836,15 @@
             "2026-12-28",
             1,
             294
+          ],
+          [
+            "2026-12-29",
+            1,
+            662
           ]
         ],
-        "latestAt": "2026-12-28T02:38:44Z",
-        "latestMs": 294
+        "latestAt": "2026-12-29T04:33:23Z",
+        "latestMs": 662
       }
     },
     {
@@ -3813,8 +3853,8 @@
       "group": "grafana",
       "description": "The native Grafana login route answers.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:44.873000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:24.564000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:24.564000Z",
       "startDay": "2026-11-30",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -3895,10 +3935,15 @@
             "2026-12-28",
             1,
             747
+          ],
+          [
+            "2026-12-29",
+            1,
+            645
           ]
         ],
-        "latestAt": "2026-12-28T02:38:44Z",
-        "latestMs": 747
+        "latestAt": "2026-12-29T04:33:24Z",
+        "latestMs": 645
       }
     },
     {
@@ -3907,8 +3952,8 @@
       "group": "langfuse",
       "description": "The Langfuse listener answers.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:45.731000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:25.156000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:25.156000Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 349
@@ -4056,10 +4101,15 @@
             "2026-12-28",
             1,
             811
+          ],
+          [
+            "2026-12-29",
+            1,
+            560
           ]
         ],
-        "latestAt": "2026-12-28T02:38:45Z",
-        "latestMs": 811
+        "latestAt": "2026-12-29T04:33:25Z",
+        "latestMs": 560
       }
     },
     {
@@ -4068,8 +4118,8 @@
       "group": "langfuse",
       "description": "Langfuse reports its dependencies ready.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:46.572000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:25.901000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:25.901000Z",
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 349
@@ -4217,10 +4267,15 @@
             "2026-12-28",
             1,
             796
+          ],
+          [
+            "2026-12-29",
+            1,
+            713
           ]
         ],
-        "latestAt": "2026-12-28T02:38:46Z",
-        "latestMs": 796
+        "latestAt": "2026-12-29T04:33:25Z",
+        "latestMs": 713
       }
     },
     {
@@ -4229,8 +4284,8 @@
       "group": "langfuse",
       "description": "The native Langfuse sign-in route answers.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:47.336000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:26.638000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:26.638000Z",
       "startDay": "2026-11-30",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -4311,10 +4366,15 @@
             "2026-12-28",
             1,
             727
+          ],
+          [
+            "2026-12-29",
+            1,
+            702
           ]
         ],
-        "latestAt": "2026-12-28T02:38:47Z",
-        "latestMs": 727
+        "latestAt": "2026-12-29T04:33:26Z",
+        "latestMs": 702
       }
     },
     {
@@ -4323,8 +4383,8 @@
       "group": "langfuse",
       "description": "Langfuse rejects anonymous access to projects.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:48.109000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:27.268000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:27.268000Z",
       "startDay": "2026-11-30",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -4405,10 +4465,15 @@
             "2026-12-28",
             1,
             734
+          ],
+          [
+            "2026-12-29",
+            1,
+            598
           ]
         ],
-        "latestAt": "2026-12-28T02:38:48Z",
-        "latestMs": 734
+        "latestAt": "2026-12-29T04:33:27Z",
+        "latestMs": 598
       }
     },
     {
@@ -4417,8 +4482,8 @@
       "group": "other-projects",
       "description": "The public knowledge garden responds.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:48.310000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:27.455000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:27.455000Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -4984,10 +5049,15 @@
             "2026-12-28",
             1,
             161
+          ],
+          [
+            "2026-12-29",
+            1,
+            145
           ]
         ],
-        "latestAt": "2026-12-28T02:38:48Z",
-        "latestMs": 161
+        "latestAt": "2026-12-29T04:33:27Z",
+        "latestMs": 145
       }
     },
     {
@@ -4996,8 +5066,8 @@
       "group": "other-projects",
       "description": "The interactive watch explainer responds.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:48.605000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:27.665000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:27.665000Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -5563,10 +5633,15 @@
             "2026-12-28",
             1,
             256
+          ],
+          [
+            "2026-12-29",
+            1,
+            141
           ]
         ],
-        "latestAt": "2026-12-28T02:38:48Z",
-        "latestMs": 256
+        "latestAt": "2026-12-29T04:33:27Z",
+        "latestMs": 141
       }
     },
     {
@@ -5575,8 +5650,8 @@
       "group": "other-projects",
       "description": "The public project write-up responds.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:48.828000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:27.818000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:27.818000Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -6142,10 +6217,15 @@
             "2026-12-28",
             1,
             184
+          ],
+          [
+            "2026-12-29",
+            1,
+            117
           ]
         ],
-        "latestAt": "2026-12-28T02:38:48Z",
-        "latestMs": 184
+        "latestAt": "2026-12-29T04:33:27Z",
+        "latestMs": 117
       }
     },
     {
@@ -6154,8 +6234,8 @@
       "group": "other-projects",
       "description": "The public telemetry demo responds.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:49.394000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:28.392000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:28.392000Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -6721,10 +6801,15 @@
             "2026-12-28",
             1,
             521
+          ],
+          [
+            "2026-12-29",
+            1,
+            540
           ]
         ],
-        "latestAt": "2026-12-28T02:38:49Z",
-        "latestMs": 521
+        "latestAt": "2026-12-29T04:33:28Z",
+        "latestMs": 540
       }
     },
     {
@@ -6733,8 +6818,8 @@
       "group": "other-projects",
       "description": "The public music theory app responds.",
       "status": "up",
-      "lastUpdated": "2026-12-28T02:38:49.853000Z",
-      "lastEvidenceAt": "2026-12-29T01:44:37Z",
+      "lastUpdated": "2026-12-29T04:33:28.923000Z",
+      "lastEvidenceAt": "2026-12-29T04:33:28.923000Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
@@ -7300,10 +7385,15 @@
             "2026-12-28",
             1,
             420
+          ],
+          [
+            "2026-12-29",
+            1,
+            499
           ]
         ],
-        "latestAt": "2026-12-28T02:38:49Z",
-        "latestMs": 420
+        "latestAt": "2026-12-29T04:33:28Z",
+        "latestMs": 499
       }
     }
   ]
