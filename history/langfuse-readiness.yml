@@ -1,7 +1,7 @@
 url: https://langfuse.vnibb.xyz/api/public/ready
-status: down
-code: 502
-responseTime: 339
-lastUpdated: 2026-12-29T16:50:54.925Z
+status: up
+code: 200
+responseTime: 881
+lastUpdated: 2026-12-29T22:29:47.184Z
 startTime: 2026-11-17T11:20:01.195Z
 generator: Upptime <https://github.com/upptime/upptime>
