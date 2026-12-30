@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceSha": "e35a98e18ae1c135be7fc39e91cf53f4f450a630",
+  "sourceSha": "13f35ff8c1ba85e2aa4e37b9e253abaefb39ecfb",
   "monitor": {
     "runId": 52666734569,
     "sourceSha": "da34c51925d543698c6a7b3f9c7fec71b10ebe73",
@@ -48,7 +48,7 @@
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
-      "time": 289,
+      "time": 288,
       "performance": {
         "days": [
           [
@@ -637,7 +637,7 @@
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
-      "time": 719,
+      "time": 716,
       "performance": {
         "days": [
           [
@@ -1230,11 +1230,12 @@
         "2026-11-08": 658,
         "2026-11-07": 1201,
         "2026-11-18": 351,
-        "2026-12-29": 1350,
+        "2026-12-30": 243,
+        "2026-12-29": 1440,
         "2026-12-28": 358
       },
-      "uptime": "97.61%",
-      "time": 2126,
+      "uptime": "97.43%",
+      "time": 2124,
       "performance": {
         "days": [
           [
@@ -1823,8 +1824,8 @@
         "2026-11-07": 1201,
         "2026-11-18": 351
       },
-      "uptime": "98.53%",
-      "time": 602,
+      "uptime": "98.54%",
+      "time": 605,
       "performance": {
         "days": [
           [
@@ -2423,8 +2424,8 @@
         "2026-11-07": 1200,
         "2026-11-18": 350
       },
-      "uptime": "98.53%",
-      "time": 567,
+      "uptime": "98.54%",
+      "time": 568,
       "performance": {
         "days": [
           [
@@ -3224,11 +3225,12 @@
       "startDay": "2026-11-17",
       "dailyMinutesDown": {
         "2026-11-18": 350,
-        "2026-12-29": 1351,
+        "2026-12-30": 244,
+        "2026-12-29": 1440,
         "2026-12-28": 358
       },
-      "uptime": "96.63%",
-      "time": 1754,
+      "uptime": "96.11%",
+      "time": 1752,
       "performance": {
         "days": [
           [
@@ -3389,7 +3391,7 @@
         "2026-11-18": 350
       },
       "uptime": "99.43%",
-      "time": 534,
+      "time": 540,
       "performance": {
         "days": [
           [
@@ -3560,7 +3562,7 @@
         "2026-11-18": 350
       },
       "uptime": "99.43%",
-      "time": 664,
+      "time": 668,
       "performance": {
         "days": [
           [
@@ -3731,7 +3733,7 @@
         "2026-11-18": 350
       },
       "uptime": "99.43%",
-      "time": 672,
+      "time": 675,
       "performance": {
         "days": [
           [
@@ -3900,7 +3902,7 @@
       "startDay": "2026-11-30",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
-      "time": 728,
+      "time": 732,
       "performance": {
         "days": [
           [
@@ -4006,8 +4008,8 @@
         "2026-11-18": 349,
         "2026-12-29": 339
       },
-      "uptime": "98.87%",
-      "time": 704,
+      "uptime": "98.88%",
+      "time": 707,
       "performance": {
         "days": [
           [
@@ -4178,8 +4180,8 @@
         "2026-11-18": 349,
         "2026-12-29": 339
       },
-      "uptime": "98.87%",
-      "time": 617,
+      "uptime": "98.88%",
+      "time": 621,
       "performance": {
         "days": [
           [
@@ -4349,8 +4351,8 @@
       "dailyMinutesDown": {
         "2026-12-29": 339
       },
-      "uptime": "99.19%",
-      "time": 695,
+      "uptime": "99.20%",
+      "time": 703,
       "performance": {
         "days": [
           [
@@ -4456,7 +4458,7 @@
         "2026-12-29": 338
       },
       "uptime": "99.20%",
-      "time": 667,
+      "time": 674,
       "performance": {
         "days": [
           [
@@ -4559,10 +4561,11 @@
       "lastEvidenceAt": "2026-12-30T03:15:22.112000Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {
-        "2026-12-29": 1
+        "2026-12-30": 244,
+        "2026-12-29": 90
       },
-      "uptime": "100.00%",
-      "time": 159,
+      "uptime": "99.82%",
+      "time": 157,
       "performance": {
         "days": [
           [
@@ -5145,10 +5148,11 @@
       "lastEvidenceAt": "2026-12-30T03:15:34.358000Z",
       "startDay": "2026-08-24",
       "dailyMinutesDown": {
-        "2026-12-29": 0
+        "2026-12-30": 244,
+        "2026-12-29": 90
       },
-      "uptime": "100.00%",
-      "time": 153,
+      "uptime": "99.82%",
+      "time": 152,
       "performance": {
         "days": [
           [
@@ -5732,7 +5736,7 @@
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
-      "time": 195,
+      "time": 194,
       "performance": {
         "days": [
           [
@@ -6321,7 +6325,7 @@
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
-      "time": 701,
+      "time": 699,
       "performance": {
         "days": [
           [
@@ -6910,7 +6914,7 @@
       "startDay": "2026-08-24",
       "dailyMinutesDown": {},
       "uptime": "100.00%",
-      "time": 588,
+      "time": 587,
       "performance": {
         "days": [
           [
