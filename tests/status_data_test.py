@@ -9,12 +9,13 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-# Active legacy cohort (retired Research Wiki checks removed on 2026-12-25); works in shallow CI.
+# Active legacy cohort (retired Research Wiki checks removed on 2026-12-25;
+# retired private-Pages checks removed on 2026-12-30); works in shallow CI.
 LEGACY_COHORT = """
 vnibb-dashboard gampo-simulator
 9-router-web-ui 9-router-api-health 9-router-api-auth-boundary tele-proxy-api-health
 tele-proxy-web-ui tele-proxy-api-auth-boundary grafana-api-health grafana-api-auth-boundary
-langfuse-liveness langfuse-readiness keith-digital-garden mechanical-watch-explainer
+langfuse-liveness langfuse-readiness
 auto-scientist-write-up f1-racing-demo chords-lab
 """.split()
 

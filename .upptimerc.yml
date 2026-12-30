@@ -24,6 +24,7 @@ sites:
       - 200
       - 307
     timeout: 15000
+    maxRedirects: 0
   - name: 9Router API Health
     slug: 9-router-api-health
     url: https://9router.vnibb.xyz/api/health
@@ -49,6 +50,7 @@ sites:
     - 200
     - 307
     timeout: 15000
+    maxRedirects: 0
   - name: Tele-proxy API Auth Boundary
     slug: tele-proxy-api-auth-boundary
     url: https://tele-proxy.vnibb.xyz/v1/models
@@ -109,18 +111,6 @@ sites:
     requestTimeout: 15
     connectTimeout: 10
     maxRetries: 1
-  - name: Keith Digital Garden
-    slug: keith-digital-garden
-    url: https://kohnnn.github.io/keith-digital-garden/
-    expectedStatusCodes:
-      - 200
-    timeout: 15000
-  - name: Mechanical Watch Explainer
-    slug: mechanical-watch-explainer
-    url: https://kohnnn.github.io/interactive-explanation/mechanical-watch/
-    expectedStatusCodes:
-      - 200
-    timeout: 15000
   - name: AutoScientist Write-up
     slug: auto-scientist-write-up
     url: https://adaptions-writeup.vercel.app/

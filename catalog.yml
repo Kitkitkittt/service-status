@@ -20,8 +20,6 @@ checks:
   langfuse-readiness: [langfuse, Langfuse reports its dependencies ready.]
   langfuse-web-ui: [langfuse, The native Langfuse sign-in route answers.]
   langfuse-api-auth-boundary: [langfuse, Langfuse rejects anonymous access to projects.]
-  keith-digital-garden: [other-projects, The public knowledge garden responds.]
-  mechanical-watch-explainer: [other-projects, The interactive watch explainer responds.]
   auto-scientist-write-up: [other-projects, The public project write-up responds.]
   f1-racing-demo: [other-projects, The public telemetry demo responds.]
   chords-lab: [other-projects, The public music theory app responds.]

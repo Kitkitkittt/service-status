@@ -24,6 +24,7 @@
         307
       ],
       "timeout": 15000,
+      "maxRedirects": 0,
       "description": "The web entry point or its redirect answers."
     },
     {

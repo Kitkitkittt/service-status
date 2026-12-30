@@ -4,7 +4,7 @@ Reconciled 17 November 2026. This is a coverage inventory, not a live node-healt
 
 <!-- generated public checks -->
 
-The public status page tracks **20 HTTPS checks across 7 groups**.
+The public status page tracks **18 HTTPS checks across 7 groups**.
 
 | Group | Check | Expected HTTP | What it checks |
 | --- | --- | --- | --- |
@@ -23,8 +23,6 @@ The public status page tracks **20 HTTPS checks across 7 groups**.
 | Langfuse | Langfuse Readiness | 200 | Langfuse reports its dependencies ready. |
 | Langfuse | Langfuse Web UI | 200 | The native Langfuse sign-in route answers. |
 | Langfuse | Langfuse API Auth Boundary | 401 | Langfuse rejects anonymous access to projects. |
-| Other projects | Keith Digital Garden | 200 | The public knowledge garden responds. |
-| Other projects | Mechanical Watch Explainer | 200 | The interactive watch explainer responds. |
 | Other projects | AutoScientist Write-up | 200 | The public project write-up responds. |
 | Other projects | F1 Racing Demo | 200 | The public telemetry demo responds. |
 | Other projects | Chords Lab | 200 | The public music theory app responds. |

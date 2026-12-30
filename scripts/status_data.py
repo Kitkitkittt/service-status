@@ -15,17 +15,19 @@ COVERAGE = Path("COVERAGE.md")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 FENCE = "<!-- generated public checks -->"
 PROBE_KEYS = ("name", "slug", "url", "expectedStatusCodes", "timeout")
+OPTIONAL_PROBE_KEYS = ("maxRedirects",)
 TIMING_RECEIPT = re.compile(r" is (?:up|degraded) \((\d{3}) in (\d+) ms\) \[skip ci\] \[upptime\]$")
 # Legacy feed membership tracks active checks from the historical v1 cohort
-# (retired Research Wiki checks removed on 2026-12-25). New checks must not
-# alter the v1 contract consumed by older published clients.
+# (retired Research Wiki checks removed on 2026-12-25; retired private-Pages
+# checks Keith Digital Garden & Mechanical Watch Explainer removed on 2026-12-30).
+# New checks must not alter the v1 contract consumed by older published clients.
 LEGACY_SLUGS = (
     "vnibb-dashboard", "gampo-simulator",
     "9-router-web-ui", "9-router-api-health",
     "9-router-api-auth-boundary", "tele-proxy-api-health", "tele-proxy-web-ui",
     "tele-proxy-api-auth-boundary", "grafana-api-health", "grafana-api-auth-boundary",
-    "langfuse-liveness", "langfuse-readiness", "keith-digital-garden",
-    "mechanical-watch-explainer", "auto-scientist-write-up", "f1-racing-demo",
+    "langfuse-liveness", "langfuse-readiness",
+    "auto-scientist-write-up", "f1-racing-demo",
     "chords-lab",
 )
 
@@ -40,7 +42,14 @@ def load_yaml(path):
 
 
 def probes(checks):
-    return [{key: check[key] for key in PROBE_KEYS} for check in checks]
+    result = []
+    for check in checks:
+        row = {key: check[key] for key in PROBE_KEYS}
+        for key in OPTIONAL_PROBE_KEYS:
+            if key in check:
+                row[key] = check[key]
+        result.append(row)
+    return result
 
 
 def tele_contract():
@@ -50,8 +59,13 @@ def tele_contract():
     require(contract["group"] == {"id": "tele-proxy", "title": "Tele-proxy"}, "Wrong service group")
     checks = contract["checks"]
     require(checks, "The Tele-proxy export is empty")
+    required_fields = {*PROBE_KEYS, "description"}
+    allowed_fields = {*required_fields, *OPTIONAL_PROBE_KEYS}
     for check in checks:
-        require(set(check) == {*PROBE_KEYS, "description"}, "Unexpected probe fields")
+        require(required_fields <= set(check) <= allowed_fields, "Unexpected probe fields")
+        if "maxRedirects" in check:
+            require(type(check["maxRedirects"]) is int and check["maxRedirects"] >= 0,
+                    f"Invalid maxRedirects for {check['slug']}")
         require(check["slug"].startswith("tele-proxy-"), "Wrong Tele-proxy slug namespace")
         require(urlsplit(check["url"]).hostname == "tele-proxy.vnibb.xyz", "Wrong Tele-proxy public host")
         require(0 < len(check["description"]) < 160 and "\n" not in check["description"], "Invalid description")
