@@ -4,7 +4,7 @@
 
 This public Upptime repository monitors externally observable service surfaces across Kohnnn projects. GitHub Actions checks them every five minutes, starting at minute 2 of the hour (`2-59/5 * * * *` in `workflowSchedule.uptime`), records response history in Git, opens and closes incident Issues, and publishes a GitHub Pages status site.
 
-That interval is intended, not guaranteed: GitHub Actions can delay or drop scheduled runs, and [public schedules are disabled after 60 days of repository inactivity](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule), so a passing check is not a detection deadline.
+That interval is intended, not guaranteed: GitHub Actions can delay or drop scheduled runs, and [public schedules are disabled after 60 days of repository inactivity](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule), so a passing check is not a detection deadline. See [docs/freshness-architecture.md](docs/freshness-architecture.md) for the `#84` workflow timeout/concurrency hardening, zero-secret `Freshness Watchdog` workflow, outage-vs-missed-observation classification, and optional external heartbeat triggers (systemd, cron, and Cloudflare Worker).
 
 `.upptimerc.yml` is the configuration source of truth. Upptime owns the generated data under `api/`, `graphs/`, and `history/`, plus its README status table. This repository owns the Pages and snapshot workflows. Upptime template regeneration happens through reviewed changes so it cannot replace those workflows.
 
@@ -77,8 +77,9 @@ Run before changing monitor configuration or the status page:
 
 ```bash
 python3 scripts/status_data.py check
-python3 tests/status_data_test.py
-node --test tests/uptime-bars.test.js
+python3 -m unittest discover -s tests -p '*_test.py' -v
+python3 scripts/uptime-dispatch/test_uptime_dispatch.py
+node --test tests/uptime-bars.test.js tests/heartbeat-worker.test.mjs
 git diff --check
 ```
 

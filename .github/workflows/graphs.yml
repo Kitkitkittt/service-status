@@ -17,7 +17,7 @@
 name: Graphs CI
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "37 0 * * *"
   repository_dispatch:
     types: [graphs]
   workflow_dispatch:
@@ -28,6 +28,7 @@ jobs:
   release:
     name: Generate graphs
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     if: ${{ github.repository == 'Kitkitkittt/service-status' && github.ref == 'refs/heads/master' }}
     env:
       GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
@@ -56,6 +57,7 @@ jobs:
         shell: bash
         run: echo "GH_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
       - name: Checkout latest master
+        timeout-minutes: 2
         uses: actions/checkout@v6
         with:
           ref: refs/heads/master
@@ -142,6 +144,7 @@ jobs:
         with:
           node-version: "20"
       - name: Generate graphs
+        timeout-minutes: 15
         uses: ./.github/actions/upptime-v1
         with:
           command: "graphs"

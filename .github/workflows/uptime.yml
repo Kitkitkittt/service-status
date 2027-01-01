@@ -28,6 +28,7 @@ jobs:
   release:
     name: Check status
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     if: ${{ github.repository == 'Kitkitkittt/service-status' && github.ref == 'refs/heads/master' }}
     env:
       GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
@@ -56,6 +57,7 @@ jobs:
         shell: bash
         run: echo "GH_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
       - name: Checkout latest master
+        timeout-minutes: 2
         uses: actions/checkout@v6
         with:
           ref: refs/heads/master
@@ -138,6 +140,7 @@ jobs:
             --manifest "$pkg_root/upptime-v1.manifest.json" \
             --sha256 "$digest"
       - name: Check endpoint status
+        timeout-minutes: 7
         uses: ./.github/actions/upptime-v1
         with:
           command: "update"

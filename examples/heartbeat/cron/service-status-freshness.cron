@@ -1,0 +1,13 @@
+# Example POSIX cron entry for external #84 freshness watchdog triggering.
+# Store GITHUB_TOKEN (fine-grained PAT with Actions: Read and write only) in an
+# owner-only 0600 file at /etc/service-status/watchdog.env — NEVER inline here.
+#
+# Example /etc/service-status/watchdog.env (chmod 0600):
+#   GITHUB_TOKEN=<YOUR_FINE_GRAINED_PAT>
+#   UPTIME_WATCHDOG_REPO=Kitkitkittt/service-status
+#   UPTIME_WATCHDOG_BRANCH=master
+
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+
+1-59/5 * * * * status-watchdog /usr/bin/flock -n /var/lock/service-status-watchdog.lock /bin/sh -eu -c '. /etc/service-status/watchdog.env; export GITHUB_TOKEN; exec /usr/bin/python3 /opt/service-status/scripts/freshness_watchdog.py --repo "${UPTIME_WATCHDOG_REPO:-Kitkitkittt/service-status}" --branch "${UPTIME_WATCHDOG_BRANCH:-master}" --workflow uptime.yml --sla-minutes 20 --heal-after-minutes 15 --cooldown-minutes 5 --dispatch-mode workflow_dispatch --heal --heal-snapshot >/dev/null'

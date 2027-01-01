@@ -8,17 +8,18 @@ on:
       - ".upptimerc.yml"
       - ".github/workflows/site.yml"
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "43 1 * * *"
   repository_dispatch:
     types: [static_site]
   workflow_dispatch:
 concurrency:
-  group: ${{ github.repository }}-${{ github.head_ref || github.ref_name }}-upptime
+  group: ${{ github.repository }}-${{ github.head_ref || github.ref_name }}-site
   cancel-in-progress: false
 jobs:
   release:
     name: Build and deploy site
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     if: github.ref == 'refs/heads/master'
     env:
       GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
