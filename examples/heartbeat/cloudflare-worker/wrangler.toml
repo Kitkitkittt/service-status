@@ -1,0 +1,20 @@
+# Zero-secret Cloudflare Worker configuration for service-status (#84).
+# Provision the secret separately (never commit tokens here):
+#   wrangler secret put GITHUB_TOKEN
+# Use a fine-grained PAT scoped ONLY to Kitkitkittt/service-status with
+# Actions: Read and write permission.
+
+name = "service-status-freshness-heartbeat"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+# Offset every 5 minutes away from :00 and Uptime CI's 2-59/5 schedule.
+crons = ["4,9,14,19,24,29,34,39,44,49,54,59 * * * *"]
+
+[vars]
+GITHUB_REPO = "Kitkitkittt/service-status"
+GITHUB_WORKFLOW = "uptime.yml"
+GITHUB_REF = "master"
+FRESHNESS_HEAL_AFTER_MINUTES = "15"
+COOLDOWN_MINUTES = "5"

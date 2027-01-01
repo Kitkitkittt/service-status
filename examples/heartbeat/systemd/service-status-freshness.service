@@ -1,0 +1,45 @@
+# Example systemd service unit for the #84 external freshness watchdog.
+# Strictly zero-secret template: provision a fine-grained GitHub PAT with
+# Actions (Read and write) permission only in an encrypted/root-owned systemd
+# credential store before enabling.
+[Unit]
+Description=VNI service-status freshness watchdog and self-healing dispatcher
+Documentation=https://github.com/Kitkitkittt/service-status/blob/master/docs/freshness-architecture.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=status-watchdog
+Group=status-watchdog
+# Load the fine-grained PAT (Actions: Read and write) via systemd credentials.
+# Never embed raw tokens in unit files or command arguments.
+LoadCredential=github-token:/etc/credstore/service-status-github-token
+Environment=UPTIME_WATCHDOG_REPO=Kitkitkittt/service-status
+Environment=UPTIME_WATCHDOG_BRANCH=master
+Environment=UPTIME_WATCHDOG_WORKFLOW=uptime.yml
+Environment=UPTIME_WATCHDOG_SLA_MINUTES=20
+Environment=UPTIME_WATCHDOG_HEAL_AFTER_MINUTES=15
+Environment=UPTIME_WATCHDOG_COOLDOWN_MINUTES=5
+ExecStart=/usr/bin/python3 /opt/service-status/scripts/freshness_watchdog.py \
+  --repo ${UPTIME_WATCHDOG_REPO} \
+  --branch ${UPTIME_WATCHDOG_BRANCH} \
+  --workflow ${UPTIME_WATCHDOG_WORKFLOW} \
+  --sla-minutes ${UPTIME_WATCHDOG_SLA_MINUTES} \
+  --heal-after-minutes ${UPTIME_WATCHDOG_HEAL_AFTER_MINUTES} \
+  --cooldown-minutes ${UPTIME_WATCHDOG_COOLDOWN_MINUTES} \
+  --dispatch-mode workflow_dispatch \
+  --token-file %d/github-token \
+  --heal \
+  --heal-snapshot
+TimeoutStartSec=45s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true

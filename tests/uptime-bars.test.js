@@ -2,7 +2,9 @@ const assert = require("node:assert/strict");
 const {
   aggregateState,
   buildDays,
+  classifyObservation,
   dayState,
+  freshnessSummary,
   incidentFreePercent,
   periodDays,
   periodLabel,
@@ -94,5 +96,39 @@ assert.equal(month.mean, 300);
 assert.deepEqual(month.points.map(({ day, index }) => [day, index]), [["2026-11-14", 26], ["2026-11-17", 29]]);
 assert.equal(timingWindow(timings, "all", now).count, 5);
 assert.equal(timingWindow(undefined, "month", now).mean, null);
+
+// Explicit outage-vs-missed-observation separation (#84).
+const freshDown = { status: "down", lastEvidenceAt: "2026-11-17T10:55:00Z" };
+const freshDegraded = { status: "degraded", lastEvidenceAt: "2026-11-17T10:55:00Z" };
+const staleUp = { status: "up", lastEvidenceAt: "2026-11-17T09:00:00Z" };
+assert.deepEqual(classifyObservation(fresh, now), {
+  freshness: "fresh", status: "up", kind: "operational", ageMinutes: 2, missedSlots: 0,
+});
+assert.deepEqual(classifyObservation(freshDown, now), {
+  freshness: "fresh", status: "down", kind: "service-outage", ageMinutes: 5, missedSlots: 0,
+});
+assert.deepEqual(classifyObservation(freshDegraded, now), {
+  freshness: "fresh", status: "degraded", kind: "service-degraded", ageMinutes: 5, missedSlots: 0,
+});
+assert.deepEqual(classifyObservation(staleUp, now), {
+  freshness: "stale", status: "up", kind: "missed-observation", ageMinutes: 120, missedSlots: 23,
+});
+assert.deepEqual(classifyObservation(stale, now), {
+  freshness: "stale", status: "down", kind: "stale-outage", ageMinutes: 30, missedSlots: 5,
+});
+assert.deepEqual(classifyObservation(pending, now), {
+  freshness: "unknown", status: "unknown", kind: "monitoring-pending", ageMinutes: null, missedSlots: null,
+});
+
+assert.equal(freshnessSummary([fresh], now).incidentClass, "operational");
+assert.equal(freshnessSummary([staleUp], now).incidentClass, "missed-observation");
+assert.equal(freshnessSummary([staleUp], now).confirmedOutages, 0);
+assert.equal(freshnessSummary([staleUp], now).missedObservations, 1);
+assert.equal(freshnessSummary([freshDown, staleUp], now).incidentClass, "service-outage");
+assert.equal(freshnessSummary([freshDown, staleUp], now).confirmedOutages, 1);
+assert.equal(freshnessSummary([freshDown, staleUp], now).missedObservations, 1);
+assert.equal(freshnessSummary([stale], now).incidentClass, "missed-observation");
+assert.equal(freshnessSummary([pending], now).incidentClass, "monitoring-unknown");
+assert.equal(freshnessSummary([], now).incidentClass, "monitoring-unknown");
 
 console.log("uptime bar checks passed");

@@ -5,6 +5,7 @@
   const SVG_HEIGHT = 16;
   const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
   const STALE_AFTER_MS = 20 * 60 * 1000;
+  const SLOT_MS = 5 * 60 * 1000;
   const SNAPSHOT_URL = "https://raw.githubusercontent.com/Kitkitkittt/service-status/status-data/status.json";
   const SNAPSHOT_V2_URL = "https://raw.githubusercontent.com/Kitkitkittt/service-status/status-data/status-v2.json";
   const REFRESH_MS = 60000;
@@ -81,13 +82,61 @@
     return (monitored.filter((state) => state === "operational").length / monitored.length) * 100;
   }
 
+  const HEALTH_LABELS = { down: "Outage", degraded: "Degraded", up: "Operational", unknown: "No status yet" };
+
   function sampleFreshness(timestamp, now = new Date()) {
     const age = now.getTime() - Date.parse(timestamp);
     if (!Number.isFinite(age) || age < -60000) return "unknown";
     return age > STALE_AFTER_MS ? "stale" : "fresh";
   }
 
-  const HEALTH_LABELS = { down: "Outage", degraded: "Degraded", up: "Operational", unknown: "No status yet" };
+  function classifyObservation(check, now = new Date()) {
+    const freshness = sampleFreshness(check?.lastEvidenceAt, now);
+    const status = Object.hasOwn(HEALTH_LABELS, check?.status) ? check.status : "unknown";
+    const rawAge = now.getTime() - Date.parse(check?.lastEvidenceAt);
+    const ageMinutes = freshness === "unknown" ? null : Math.max(0, Math.floor(rawAge / 60000));
+    const missedSlots = freshness === "stale"
+      ? Math.max(0, Math.floor(Math.max(0, rawAge) / SLOT_MS) - 1)
+      : freshness === "fresh" ? 0 : null;
+    if (freshness === "unknown") {
+      return { freshness, status, kind: "monitoring-pending", ageMinutes, missedSlots };
+    }
+    if (freshness === "stale") {
+      const kind = status === "down" ? "stale-outage"
+        : status === "degraded" ? "stale-degraded"
+        : "missed-observation";
+      return { freshness, status, kind, ageMinutes, missedSlots };
+    }
+    const kind = status === "down" ? "service-outage"
+      : status === "degraded" ? "service-degraded"
+      : status === "up" ? "operational"
+      : "monitoring-pending";
+    return { freshness, status, kind, ageMinutes, missedSlots };
+  }
+
+  function freshnessSummary(checks, now = new Date()) {
+    const classifications = checks.map((check) => classifyObservation(check, now));
+    const confirmedOutages = classifications.filter((item) => item.kind === "service-outage").length;
+    const confirmedDegraded = classifications.filter((item) => item.kind === "service-degraded").length;
+    const staleOutages = classifications.filter((item) => item.kind === "stale-outage" || item.kind === "stale-degraded").length;
+    const missedObservations = classifications.filter((item) => item.kind === "missed-observation").length;
+    const pendingObservations = classifications.filter((item) => item.kind === "monitoring-pending").length;
+    const staleOrMissing = staleOutages + missedObservations + pendingObservations;
+    const incidentClass = confirmedOutages ? "service-outage"
+      : confirmedDegraded ? "service-degraded"
+      : (missedObservations || staleOutages) ? "missed-observation"
+      : (!checks.length || pendingObservations === checks.length) ? "monitoring-unknown"
+      : "operational";
+    return {
+      incidentClass,
+      confirmedOutages,
+      confirmedDegraded,
+      staleOutages,
+      missedObservations,
+      pendingObservations,
+      staleOrMissing,
+    };
+  }
 
   function groupStatus(checks, now = new Date()) {
     const freshness = checks.map((check) => sampleFreshness(check.lastEvidenceAt, now));
@@ -345,8 +394,8 @@
     return details;
   }
 
-  const exported = { aggregateState, buildDays, dayState, enrolledDayState, groupStatus, headingHasHistoryLink, incidentFreePercent,
-    periodDays, periodLabel, sampleFreshness, timingWindow };
+  const exported = { aggregateState, buildDays, classifyObservation, dayState, enrolledDayState, freshnessSummary,
+    groupStatus, headingHasHistoryLink, incidentFreePercent, periodDays, periodLabel, sampleFreshness, timingWindow };
   if (typeof module !== "undefined" && module.exports) module.exports = exported;
   if (typeof document === "undefined") return;
 
@@ -402,13 +451,17 @@
       notice.setAttribute("role", "status");
       section.before(notice);
     }
-    const incomplete = snapshot?.checks.filter((check) => sampleFreshness(check.lastEvidenceAt, now) !== "fresh").length;
+    const summary = snapshot ? freshnessSummary(snapshot.checks, now) : null;
+    const incomplete = summary ? summary.staleOrMissing : 0;
+    const staleNotice = summary?.confirmedOutages
+      ? `${summary.confirmedOutages} confirmed service ${summary.confirmedOutages === 1 ? "outage" : "outages"}; ${incomplete} of ${snapshot.checks.length} checks have stale or missing monitoring evidence.`
+      : `Monitoring gap: ${incomplete} of ${snapshot.checks.length} checks have stale or missing evidence (scheduler delay, not a service outage). Showing last-known status.`;
     const message = unavailable
       ? snapshot ? `Snapshot refresh failed. Showing the last available ${legacyCoverage ? "legacy-coverage " : ""}snapshot.` : "Current monitoring snapshot is unavailable. The status below is from the last page build."
       : !snapshot ? "Loading monitoring snapshot…"
       : legacyCoverage ? "Legacy snapshot coverage: showing the original checks until the full feed is available."
       : view === "performance" ? "Daily averages of recorded successful checks. Gaps indicate days without a timing sample."
-      : incomplete ? `${incomplete} of ${snapshot.checks.length} checks have stale or missing evidence. Showing last-known status.`
+      : incomplete ? staleNotice
       : `All ${snapshot.checks.length} checks have monitoring evidence within 20 minutes.`;
     notice.classList.toggle("monitoring-notice--delayed", Boolean(unavailable || legacyCoverage || (view === "uptime" && incomplete)));
     if (notice.textContent !== message) notice.textContent = message;

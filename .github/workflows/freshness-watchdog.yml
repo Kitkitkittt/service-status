@@ -1,0 +1,94 @@
+# Repository-owned zero-secret freshness watchdog for issue #84.
+# Monitors the 20-minute Uptime CI freshness SLA on an independent off-peak
+# schedule, distinguishes scheduler/cron gaps from confirmed service outages,
+# and dispatches a bounded workflow_dispatch recovery run when needed.
+name: Freshness Watchdog
+on:
+  schedule:
+    - cron: "9,24,39,54 * * * *"
+  workflow_dispatch:
+    inputs:
+      auto_heal:
+        description: "Dispatch Uptime CI / Status data when freshness threshold is exceeded"
+        required: false
+        default: true
+        type: boolean
+      dry_run:
+        description: "Evaluate and log intended self-heal actions without sending a dispatch"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: ${{ github.repository }}-freshness-watchdog
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  watchdog:
+    name: Check freshness SLA and self-heal
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: ${{ github.repository == 'Kitkitkittt/service-status' && github.ref == 'refs/heads/master' }}
+    steps:
+      - name: Checkout master
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: refs/heads/master
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch latest published status snapshot (read-only)
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          snap="$RUNNER_TEMP/status-v2.json"
+          for attempt in 1 2 3; do
+            if git fetch --no-tags --depth=1 origin refs/heads/status-data 2>/dev/null; then
+              if git show FETCH_HEAD:status-v2.json > "$snap" 2>/dev/null; then
+                exit 0
+              fi
+            fi
+            if [[ "$attempt" -lt 3 ]]; then
+              sleep $((attempt * 2))
+            fi
+          done
+          rm -f "$snap"
+          echo "Published status-v2.json unavailable; continuing with workflow-run freshness check only."
+      - name: Evaluate 20-minute freshness window and self-heal if stale
+        timeout-minutes: 2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          AUTO_HEAL: ${{ github.event_name != 'workflow_dispatch' || inputs.auto_heal }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(
+            --repo "$GITHUB_REPOSITORY"
+            --branch master
+            --workflow uptime.yml
+            --snapshot-workflow status-data.yml
+            --sla-minutes 20
+            --heal-after-minutes 15
+            --cooldown-minutes 5
+            --dispatch-mode workflow_dispatch
+            --summary-file "$GITHUB_STEP_SUMMARY"
+            --json-output "$RUNNER_TEMP/freshness-report.json"
+          )
+          if [[ -s "$RUNNER_TEMP/status-v2.json" ]]; then
+            args+=(--snapshot-file "$RUNNER_TEMP/status-v2.json")
+          fi
+          if [[ "${AUTO_HEAL}" == "true" ]]; then
+            args+=(--heal --heal-snapshot)
+          fi
+          if [[ "${DRY_RUN}" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          python3 scripts/freshness_watchdog.py "${args[@]}"
